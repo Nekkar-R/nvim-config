@@ -48,3 +48,18 @@ vim.opt.completeopt = {
   "menuone", -- show menu even if only one candidate
   "noinsert",
 }
+
+vim.api.nvim_create_autocmd("CursorHold", {
+  callback = function()
+    vim.diagnostic.open_float(nil, {
+      focusable = false,
+      close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
+      border = "rounded",
+      source = "always", -- どのLSPからのエラーか表示
+      prefix = " ",
+      scope = "cursor",
+    })
+  end,
+})
+
+vim.opt.updatetime = 300
